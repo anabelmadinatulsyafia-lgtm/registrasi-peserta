@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrasi Peserta Kegiatan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button[type="submit"] {
+      width: 100%;
+      background: #27ae60;
+      color: #fff;
+      font-size: 16px;
+    }
+    button[type="submit"]:hover {
+      background: #219150;
+    }
+    #adminSection {
+      display: none;
+      margin-top: 30px;
+    }
+    #exportBtn {
+      background: #2980b9;
+      color: white;
+      margin: 10px 5px 10px 0;
+    }
+    #exportBtn:hover {
+      background: #21618c;
+    }
+    #resetBtn {
+      background: #e67e22;
+      color: white;
+      margin: 10px 0;
+    }
+    #resetBtn:hover {
+      background: #ca6f1e;
+    }
+    #search {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      margin-top: 10px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 8px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background: #27ae60;
+      color: white;
+    }
+    #loginBox {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .hapusBtn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .hapusBtn:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <h2>Form Registrasi Peserta Kegiatan</h2>
+  <form id="formRegistrasi">
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama" required>
+
+    <label>NIK</label>
+    <input type="text" id="nik" required>
+
+    <label>Tempat & Tanggal Lahir</label>
+    <input type="text" id="ttl" placeholder="Contoh: Bulukumba, 01-01-1990" required>
+
+    <label>Jenis Kelamin</label>
+    <select id="jk" required>
+      <option value="">-- Pilih --</option>
+      <option>Laki-Laki</option>
+      <option>Perempuan</option>
+    </select>
+
+    <label>Nama Jabatan</label>
+    <select id="jabatan" required>
+      <option value="">-- Pilih Jabatan --</option>
+      <option>Kepala Desa</option>
+      <option>Perangkat Desa</option>
+      <option>Staf Desa</option>
+      <option>BPD</option>
+      <option>PKK</option>
+    </select>
+
+    <label>Nama Kecamatan</label>
+    <select id="kecamatan" required>
+      <option value="">-- Pilih Kecamatan --</option>
+      <option>Ujung Loe</option>
+      <option>Kindang</option>
+      <option>Gantarang</option>
+      <option>Kajang</option>
+      <option>Rilau Ale</option>
+      <option>Bulukumpa</option>
+      <option>Herlang</option>
+      <option>Bontotiro</option>
+      <option>Bontobahari</option>
+    </select>
+
+    <label>Nama Desa</label>
+    <input type="text" id="desa" required>
+
+    <label>Pilihan Kegiatan</label>
+    <select id="kegiatan" required>
+      <option value="">-- Pilih Kegiatan --</option>
+      <option>Audiensi dan Dialog serta Studi Tiru Desa</option>
+      <option>Bimtek Penguatan Kapasitas Desa</option>
+      <option>Pelatihan Kepemimpinan Desa</option>
+    </select>
+
+    <button type="submit">Daftar</button>
+  </form>
+
+  <!-- Login Admin -->
+  <div id="loginBox">
+    <h3>Login Admin</h3>
+    <input type="password" id="adminPassword" placeholder="Masukkan password">
+    <button onclick="loginAdmin()">Login</button>
+    <p><small>Password contoh: <b>admin123</b></small></p>
+  </div>
+
+  <!-- Bagian Admin -->
+  <div id="adminSection">
+    <h2>Daftar Peserta (Admin Only)</h2>
+    <input type="text" id="search" placeholder="Cari peserta...">
+    <button id="exportBtn">Export ke Excel</button>
+    <button id="resetBtn">Hapus Semua Peserta</button>
+    <table id="tabelPeserta">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>NIK</th>
+          <th>TTL</th>
+          <th>JK</th>
+          <th>Jabatan</th>
+          <th>Kecamatan</th>
+          <th>Desa</th>
+          <th>Kegiatan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('formRegistrasi');
+    const tabelBody = document.querySelector('#tabelPeserta tbody');
+    const exportBtn = document.getElementById('exportBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const searchInput = document.getElementById('search');
+    const adminSection = document.getElementById('adminSection');
+    let nomor = 1;
+
+    let pesertaList = JSON.parse(localStorage.getItem("pesertaList")) || [];
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const peserta = {
+        nama: document.getElementById('nama').value,
+        nik: document.getElementById('nik').value,
+        ttl: document.getElementById('ttl').value,
+        jk: document.getElementById('jk').value,
+        jabatan: document.getElementById('jabatan').value,
+        kecamatan: document.getElementById('kecamatan').value,
+        desa: document.getElementById('desa').value,
+        kegiatan: document.getElementById('kegiatan').value
+      };
+
+      pesertaList.push(peserta);
+      localStorage.setItem("pesertaList", JSON.stringify(pesertaList));
+
+      form.reset();
+      alert("Pendaftaran berhasil!");
+    });
+
+    function renderTabel() {
+      tabelBody.innerHTML = "";
+      nomor = 1;
+      pesertaList.forEach((p, index) => {
+        const row = tabelBody.insertRow();
+        row.insertCell(0).innerText = nomor++;
+        row.insertCell(1).innerText = p.nama;
+        row.insertCell(2).innerText = p.nik;
+        row.insertCell(3).innerText = p.ttl;
+        row.insertCell(4).innerText = p.jk;
+        row.insertCell(5).innerText = p.jabatan;
+        row.insertCell(6).innerText = p.kecamatan;
+        row.insertCell(7).innerText = p.desa;
+        row.insertCell(8).innerText = p.kegiatan;
+
+        // Tombol Hapus
+        const aksiCell = row.insertCell(9);
+        const hapusBtn = document.createElement("button");
+        hapusBtn.innerText = "Hapus";
+        hapusBtn.className = "hapusBtn";
+        hapusBtn.onclick = function() {
+          if (confirm("Yakin ingin menghapus peserta ini?")) {
+            pesertaList.splice(index, 1);
+            localStorage.setItem("pesertaList", JSON.stringify(pesertaList));
+            renderTabel();
+          }
+        };
+        aksiCell.appendChild(hapusBtn);
+      });
+    }
+
+    exportBtn.addEventListener('click', function() {
+      let csv = [["No","Nama","NIK","TTL","JK","Jabatan","Kecamatan","Desa","Kegiatan"]];
+      pesertaList.forEach((p, i) => {
+        csv.push([i+1, p.nama, p.nik, p.ttl, p.jk, p.jabatan, p.kecamatan, p.desa, p.kegiatan]);
+      });
+
+      const csvFile = new Blob([csv.map(e => e.join(",")).join("\n")], { type: "text/csv" });
+      const downloadLink = document.createElement("a");
+      downloadLink.download = "daftar_peserta.csv";
+      downloadLink.href = window.URL.createObjectURL(csvFile);
+      downloadLink.style.display = "none";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+    });
+
+    resetBtn.addEventListener("click", function() {
+      if (confirm("Yakin ingin menghapus semua peserta?")) {
+        pesertaList = [];
+        localStorage.removeItem("pesertaList");
+        renderTabel();
+        alert("Semua data peserta sudah dihapus!");
+      }
+    });
+
+    searchInput.addEventListener("keyup", function() {
+      const keyword = this.value.toLowerCase();
+      const rows = tabelBody.querySelectorAll("tr");
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(keyword) ? "" : "none";
+      });
+    });
+
+    // Login admin sederhana
+    function loginAdmin() {
+      const password = document.getElementById("adminPassword").value;
+      if (password === "admin123") {
+        alert("Login berhasil!");
+        document.getElementById("loginBox").style.display = "none";
+        adminSection.style.display = "block";
+        renderTabel();
+      } else {
+        alert("Password salah!");
+      }
+    }
+  </script>
+</body>
+</html>
